@@ -1,0 +1,8 @@
+ply
+format binary_little_endian 1.0
+element vertex 1
+property float32 x
+property float32 y
+property float32 z
+end_header
+N½	©[=ü‹€=
