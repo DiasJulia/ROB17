@@ -8,7 +8,7 @@
 > *What does the prominent plane represent in the cloud? How many points does it count?*
 
 - **Represents:** The floor of the room (horizontal plane)
-- **Number of points:** 136.198 out of 412.756 points in total
+- **Number of points:** 136,198 out of 412,756 points in total
 
 | Full point cloud | Best plane | Remaining points |
 |:---:|:---:|:---:|
@@ -22,8 +22,8 @@
 
 **Notation:**
 
-- $N$: total number of points in the cloud = 412.756
-- $n$: number of points in the plane = 136.198
+- $N$: total number of points in the cloud = 412,756
+- $n$: number of points in the plane = 136,198
 - $k$: number of tries needed to get 99% chance of finding the plane
 
 **Reasoning:**
@@ -42,8 +42,6 @@ $$
 $$
 \frac{n}{N} \approx 0.330 \quad\Rightarrow\quad \left(\frac{n}{N}\right)^3 \approx 0.0359 \quad\Rightarrow\quad k = \text{ceil}(125.86) = 126 \text{ tries}
 $$
-
-_TODO:_ Check and explain the difference between this result and the number of tries used in the code (100).
 
 ---
 
@@ -65,6 +63,6 @@ _TODO:_ Check and explain the difference between this result and the number of t
 | 4 | ![Plane 4](images/multi_plane_4.jpg) | Parts of the wall that are on the same plane |
 | 5 | ![Plane 5](images/multi_plane_5.jpg) | Other part of the chair seats and part of the wall |
 
-**Observations:** _TODO: what looks wrong overall_
+**Observations:** The planes extracted contain points that do not correspond to the same physical object, and their separation cuts through objects. The planes that include the top of the tables also include points from the walls.
 
-**Explanation:** _TODO: why RANSAC behaves this way_
+**Explanation:** With the criterion of maximizing the number of points in the plane, the algorithm tends to select planes that contain more points, which are often horizontal surfaces like floors and tables, since they also include the points from the segments of the walls that cross this plane. That is reinforced by the fact that most walls are not on the same plane and therefore each wall would be detected as a separate plane with fewer points.
